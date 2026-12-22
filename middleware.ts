@@ -14,6 +14,8 @@ export async function middleware(request: NextRequest) {
     pathname === "/login" ||
     pathname === "/admin" ||
     pathname === "/onboarding" ||
+    pathname.startsWith("/2027") || // public 2027 partner enquiry form + its photo
+
     pathname.startsWith("/auth") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next") ||
