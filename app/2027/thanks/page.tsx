@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const STEPS: [string, string][] = [
+  ["I have a proper look", "I read every one of these myself, so give me a few days to go through yours."],
+  ["I get in touch", "I'll drop you an email to let you know my thoughts, and I'd love to jump on a call."],
+  [
+    "We dig into your 2027",
+    "On the call we'll go a bit deeper into what you want to achieve next year, and I'll bring some ideas for your brand.",
+  ],
+];
+
 export default function Thanks() {
   return (
     <main className={`${s.page} ${grotesk.variable} ${archivo.variable}`}>
@@ -18,10 +27,15 @@ export default function Thanks() {
             I really appreciate you taking the time to fill that in. Your answers have come straight to my inbox and
             nowhere else, so they&apos;re just between us.
           </p>
-          <p>
-            I&apos;ll have a proper read and come back to you by email to book in a call, and I&apos;ll bring some
-            ideas for your brand with me.
-          </p>
+          <h2 className={s.nextTitle}>What happens next</h2>
+          <ol className={s.steps}>
+            {STEPS.map(([title, text]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
           <p className={s.soft}>Speak soon, Ben :)</p>
           <a className={s.cta} href="https://www.instagram.com/bemorebs/">
             See what I&apos;ve been up to on Instagram

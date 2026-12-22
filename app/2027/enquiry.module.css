@@ -120,3 +120,18 @@
 .footer a { color: var(--aqual); }
 
 @media (prefers-reduced-motion: reduce) { .page * { scroll-behavior: auto !important; } }
+
+/* Thank-you next steps */
+.nextTitle { font-size: 22px; color: #fff; margin: 26px 0 12px !important; }
+.steps { list-style: none; counter-reset: step; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px;
+  background: rgba(255, 255, 255, 0.07); border-radius: 12px; padding: 12px 14px;
+}
+.steps li::before {
+  content: counter(step); grid-row: span 2; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--aqua); color: var(--dark); font: 700 16px var(--f-head), sans-serif;
+  display: grid; place-items: center;
+}
+.steps strong { color: #fff; font-size: 17px; }
+.steps span { color: #e4f4f2; font-size: 16px; line-height: 1.5; }
