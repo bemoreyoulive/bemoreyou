@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Archivo } from "next/font/google";
 import EnquiryForm from "./EnquiryForm";
+import { grotesk, archivo } from "./fonts";
 import s from "./enquiry.module.css";
 
-const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--f-head" });
-const archivo = Archivo({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bemoreyoulive.com"),

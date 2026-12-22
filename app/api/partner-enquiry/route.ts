@@ -31,21 +31,20 @@ export async function POST(req: Request) {
     whatsapp: line(b.whatsapp, 40),
     social: line(b.social, 200),
     goal: text(b.goal),
+    blocker: text(b.blocker),
     audience: list(b.audience),
     shows: list(b.shows),
-    showsOther: line(b.showsOther, 300),
+    ownEvents: line(b.ownEvents, 300),
     content: text(b.content),
-    stage: line(b.stage, 100),
+    camera: line(b.camera, 100),
     budget: line(b.budget, 100),
     paidBefore: line(b.paidBefore, 100),
-    extra: text(b.extra),
   };
 
-  if (!f.name || !f.company || !f.goal || !f.budget || !f.stage || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
+  if (!f.name || !f.company || !f.goal || !f.budget || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
     return Response.json({ ok: false, error: "missing" }, { status: 400 });
   }
 
-  const shows = [...f.shows, f.showsOther].filter(Boolean).join(", ");
   const rows: [string, string][] = [
     ["Name", f.name],
     ["Company", f.company],
@@ -54,13 +53,14 @@ export async function POST(req: Request) {
     ["WhatsApp", f.whatsapp],
     ["Instagram / website", f.social],
     ["Monthly budget", f.budget],
-    ["Stage", f.stage],
     ["Paid for content before", f.paidBefore],
     ["Their 2027 goal", f.goal],
+    ["What's in the way", f.blocker],
     ["Who they want to reach", f.audience.join(", ")],
-    ["Shows and events", shows],
-    ["Content now", f.content],
-    ["Anything else", f.extra],
+    ["Shows in 2027", f.shows.join(", ")],
+    ["Their own events", f.ownEvents],
+    ["Content and ads now", f.content],
+    ["Happy on camera", f.camera],
   ];
 
   const html = `

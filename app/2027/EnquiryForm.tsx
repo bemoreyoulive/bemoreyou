@@ -1,31 +1,27 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import s from "./enquiry.module.css";
 
 const AUDIENCE = ["Crew", "Captains", "Owners", "Charter guests", "Brokers and managers", "Other yacht businesses"];
+// Matches Ben's 2027 show calendar in the partner invitation.
 const SHOWS = [
-  "BOOT Düsseldorf",
-  "Superyacht Tech Show",
-  "Palma",
-  "Cannes",
-  "Monaco",
-  "FLIBS",
-  "METSTRADE",
-  "Antigua",
-  "Our own events",
+  "Superyacht Tech Show (Feb)",
+  "Palma (Apr)",
+  "Cannes (Sep)",
+  "Monaco (Sep)",
+  "FLIBS (Oct)",
+  "Dubai (Nov)",
+  "METSTRADE (Nov)",
+  "Antigua (Dec)",
   "Not sure yet",
 ];
-const STAGE = [
-  "Not launched yet",
-  "Launched, finding our first customers",
-  "Up and running with regular customers",
-  "Established and growing",
-];
+const CAMERA = ["Yes, love it", "With a bit of encouragement", "We'd rather stay behind it"];
 const BUDGET = ["Under £500", "£500 to £1,000", "£1,000 to £2,000", "£2,000 to £5,000", "Over £5,000", "Not set yet"];
 const PAID = ["Yes, regularly", "Yes, once or twice", "Not yet"];
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "error";
 
 function Choices({ name, options, multi, required }: { name: string; options: string[]; multi?: boolean; required?: boolean }) {
   return (
@@ -48,6 +44,7 @@ function Choices({ name, options, multi, required }: { name: string; options: st
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const router = useRouter();
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,14 +58,14 @@ export default function EnquiryForm() {
       whatsapp: one("whatsapp"),
       social: one("social"),
       goal: one("goal"),
+      blocker: one("blocker"),
       audience: fd.getAll("audience").map(String),
       shows: fd.getAll("shows").map(String),
-      showsOther: one("showsOther"),
+      ownEvents: one("ownEvents"),
       content: one("content"),
-      stage: one("stage"),
+      camera: one("camera"),
       budget: one("budget"),
       paidBefore: one("paidBefore"),
-      extra: one("extra"),
       website: one("website"),
     };
     setStatus("sending");
@@ -80,21 +77,10 @@ export default function EnquiryForm() {
       });
       const json = await res.json().catch(() => ({ ok: false }));
       if (!res.ok || !json.ok) throw new Error("send failed");
-      setStatus("sent");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      router.push("/2027/thanks");
     } catch {
       setStatus("error");
     }
-  }
-
-  if (status === "sent") {
-    return (
-      <section className={s.done} aria-live="polite">
-        <h2>Cheers, that&apos;s landed!</h2>
-        <p>I&apos;ll have a proper read and get back to you by email to book in a call.</p>
-        <p>Speak soon, Ben :)</p>
-      </section>
-    );
   }
 
   return (
@@ -133,11 +119,14 @@ export default function EnquiryForm() {
         <h2>Your 2027</h2>
         <label className={s.field}>
           <span>What would make 2027 a great year for your brand? *</span>
-          <small>
-            If you&apos;ve got a number in mind, even better: sign-ups, bookings, sales, followers, whatever matters
-            most to you.
-          </small>
-          <textarea id="goal" name="goal" required rows={4} maxLength={3000} />
+          <small>A number is perfect, like 5,000 app sign-ups, 20 charter bookings or 50 new stockists.</small>
+          <textarea id="goal" name="goal" required rows={3} maxLength={3000} />
+        </label>
+
+        <label className={s.field}>
+          <span>What&apos;s getting in the way of that right now?</span>
+          <small>The thing you&apos;d fix tomorrow if you could.</small>
+          <textarea id="blocker" name="blocker" rows={3} maxLength={3000} />
         </label>
 
         <fieldset className={s.field}>
@@ -147,23 +136,29 @@ export default function EnquiryForm() {
         </fieldset>
 
         <fieldset className={s.field}>
-          <legend>Which yacht shows or events are you going to in 2027?</legend>
+          <legend>Which yacht shows will you be at in 2027?</legend>
           <Choices name="shows" options={SHOWS} multi />
-          <input id="showsOther" name="showsOther" maxLength={300} placeholder="Any others?" className={s.after} />
+          <input
+            id="ownEvents"
+            name="ownEvents"
+            maxLength={300}
+            placeholder="Hosting your own events? Tell me where and roughly when"
+            className={s.after}
+          />
         </fieldset>
-
-        <label className={s.field}>
-          <span>What content are you putting out at the moment, and what&apos;s working?</span>
-          <small>Instagram, LinkedIn, TikTok, ads, anything. No judgement if the answer is not much yet.</small>
-          <textarea id="content" name="content" rows={3} maxLength={3000} />
-        </label>
       </section>
 
       <section className={s.block}>
         <h2>Where you&apos;re at</h2>
+        <label className={s.field}>
+          <span>What content are you putting out at the moment, and do you run any ads?</span>
+          <small>No judgement if the answer is not much yet.</small>
+          <textarea id="content" name="content" rows={3} maxLength={3000} />
+        </label>
+
         <fieldset className={s.field}>
-          <legend>Where&apos;s the business at? *</legend>
-          <Choices name="stage" options={STAGE} required />
+          <legend>Would you or your team be up for being on camera with me?</legend>
+          <Choices name="camera" options={CAMERA} />
         </fieldset>
 
         <fieldset className={s.field}>
@@ -176,11 +171,6 @@ export default function EnquiryForm() {
           <legend>Have you paid for content or creators before?</legend>
           <Choices name="paidBefore" options={PAID} />
         </fieldset>
-
-        <label className={s.field}>
-          <span>Anything else I should know?</span>
-          <textarea id="extra" name="extra" rows={3} maxLength={3000} />
-        </label>
 
         <label className={s.trap} aria-hidden="true">
           Leave this empty
