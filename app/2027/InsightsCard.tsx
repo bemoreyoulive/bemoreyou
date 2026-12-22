@@ -4,7 +4,7 @@ import s from "./enquiry.module.css";
 // exported 17 Dec 2026. Change figures are Instagram's own, vs 17 May to 31 Aug 2026.
 const ROWS: { label: string; value: string; change: string }[] = [
   { label: "Views", value: "1,710,987", change: "1,010.8%" },
-  { label: "Viewers (estimated)", value: "361,719", change: "1,817.6%" },
+  { label: "Content interactions", value: "46,893", change: "1,308.2%" },
 ];
 
 function IgGlyph() {
