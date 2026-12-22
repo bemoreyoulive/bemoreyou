@@ -129,23 +129,18 @@ export default function EnquiryForm() {
           <textarea id="blocker" name="blocker" rows={3} maxLength={3000} />
         </label>
 
-        <fieldset className={s.field}>
-          <legend>Who do you most want to reach?</legend>
+        <div className={s.field} role="group" aria-labelledby="q-audience">
+          <span id="q-audience">Who do you most want to reach?</span>
           <small>Pick as many as you like.</small>
           <Choices name="audience" options={AUDIENCE} multi />
-        </fieldset>
+        </div>
 
-        <fieldset className={s.field}>
-          <legend>Which yacht shows will you be at in 2027?</legend>
+        <div className={s.field} role="group" aria-labelledby="q-shows">
+          <span id="q-shows">Which yacht shows will you be at in 2027?</span>
           <Choices name="shows" options={SHOWS} multi />
-          <input
-            id="ownEvents"
-            name="ownEvents"
-            maxLength={300}
-            placeholder="Hosting your own events? Tell me where and roughly when"
-            className={s.after}
-          />
-        </fieldset>
+          <small className={s.after}>Hosting your own events? Tell me where and roughly when.</small>
+          <input id="ownEvents" name="ownEvents" maxLength={300} aria-label="Your own events" />
+        </div>
       </section>
 
       <section className={s.block}>
@@ -156,21 +151,21 @@ export default function EnquiryForm() {
           <textarea id="content" name="content" rows={3} maxLength={3000} />
         </label>
 
-        <fieldset className={s.field}>
-          <legend>Would you or your team be up for being on camera with me?</legend>
+        <div className={s.field} role="group" aria-labelledby="q-camera">
+          <span id="q-camera">Would you or your team be up for being on camera with me?</span>
           <Choices name="camera" options={CAMERA} />
-        </fieldset>
+        </div>
 
-        <fieldset className={s.field}>
-          <legend>Roughly what&apos;s your monthly budget for marketing and content in 2027? *</legend>
+        <div className={s.field} role="group" aria-labelledby="q-budget">
+          <span id="q-budget">Roughly what&apos;s your monthly budget for marketing and content in 2027? *</span>
           <small>Just so I suggest something that fits. Nobody will hold you to it.</small>
           <Choices name="budget" options={BUDGET} required />
-        </fieldset>
+        </div>
 
-        <fieldset className={s.field}>
-          <legend>Have you paid for content or creators before?</legend>
+        <div className={s.field} role="group" aria-labelledby="q-paidBefore">
+          <span id="q-paidBefore">Have you paid for content or creators before?</span>
           <Choices name="paidBefore" options={PAID} />
-        </fieldset>
+        </div>
 
         <label className={s.trap} aria-hidden="true">
           Leave this empty
