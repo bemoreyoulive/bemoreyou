@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bemoreyoulive.com"),
   title: "Work with Ben in 2027 | BeMoreBS",
   description:
-    "Tell Ben Stickland (@bemorebs) about your yacht brand and your goals for 2027, so your first call starts with ideas.",
+    "Tell Ben Stickland (@bemorebs) about your yacht brand and your goals for 2027 in about 3 minutes, instead of an intro call.",
   openGraph: {
     title: "Want to go stratospheric in 2027?",
     description: "Tell me about your yacht brand and where you want it to be by the end of 2027.",
@@ -25,7 +25,8 @@ export default function Page() {
           <h1>Want to go stratospheric in 2027?</h1>
           <p>
             Tell me a bit about your brand and where you want it to be by the end of next year. It takes about 3
-            minutes, and it means I turn up to our call with ideas for you already.
+            minutes and saves you sitting through an intro call, and if I feel I can really help you get there, the
+            next step is for us to jump on a call together.
           </p>
           <p className={s.soft}>
             I&apos;m handpicking who I work with in 2027, and once a category&apos;s gone, it&apos;s gone, so I read

@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 };
 
 const STEPS: [string, string][] = [
-  ["I have a proper look", "I read every one of these myself, so give me a few days to go through yours."],
-  ["I get in touch", "I'll drop you an email to let you know my thoughts, and I'd love to jump on a call."],
+  ["I have a good look", "I read every one of these myself, so give me a few days to go through yours."],
+  ["I get in touch", "I'll drop you an email to let you know my thoughts and whether I think I can help."],
   [
-    "We dig into your 2027",
-    "On the call we'll go a bit deeper into what you want to achieve next year, and I'll bring some ideas for your brand.",
+    "If it's a fit, we jump on a call",
+    "If I feel I can really help you, we'll get on a call to dig deeper into what you want to achieve next year, and I'll bring some ideas for your brand.",
   ],
 ];
 
