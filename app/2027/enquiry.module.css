@@ -134,3 +134,36 @@
 }
 .steps strong { color: #fff; font-size: 17px; }
 .steps span { color: #e4f4f2; font-size: 16px; line-height: 1.5; }
+
+/* Instagram insights card (hero) */
+.insights {
+  --ig-ink: #000; --ig-muted: #737373; --ig-line: #efefef; --ig-green: #0f9d58;
+  margin-top: 22px; max-width: 460px; background: #fff; color: var(--ig-ink); border-radius: 16px;
+  padding: 14px 16px 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.igHead { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--ig-line); }
+.igGlyph { width: 30px; height: 30px; flex: none; }
+.igWho { display: grid; line-height: 1.2; flex: 1; }
+.igWho strong { font-size: 15px; font-weight: 600; }
+.igWho span { font-size: 13px; color: var(--ig-muted); }
+.igChip {
+  font-size: 12px; font-weight: 600; color: var(--ig-ink); background: #efefef; border-radius: 8px;
+  padding: 5px 9px; white-space: nowrap;
+}
+.igRow {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid var(--ig-line);
+}
+.igLabel { font-size: 15px; color: var(--ig-ink); }
+.igValue { display: grid; justify-items: end; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.igUp { font-size: 12px; font-weight: 600; color: var(--ig-green); }
+.igSplit { display: grid; gap: 8px; justify-content: stretch; align-items: stretch; }
+.igSplitTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.igBar { height: 8px; border-radius: 999px; background: #c7b8f5; overflow: hidden; }
+.igBar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f58529, #dd2a7b 55%, #8134af); }
+.igKey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ig-muted); }
+.igKey i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.dotNon { background: #dd2a7b; }
+.dotFol { background: #c7b8f5; }
+.igFoot { padding-top: 9px; font-size: 11px; line-height: 1.4; color: var(--ig-muted); }

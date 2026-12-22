@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EnquiryForm from "./EnquiryForm";
+import InsightsCard from "./InsightsCard";
 import { grotesk, archivo } from "./fonts";
 import s from "./enquiry.module.css";
 
@@ -32,6 +33,7 @@ export default function Page() {
             I&apos;m handpicking who I work with in 2027, and once a category&apos;s gone, it&apos;s gone, so I read
             every one of these myself.
           </p>
+          <InsightsCard />
         </div>
         <figure className={s.heroPhoto}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
