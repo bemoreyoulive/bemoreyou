@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { grotesk, archivo } from "../fonts";
+import { TopBar, Hello } from "../Brand";
+import { archivo } from "../fonts";
 import s from "../enquiry.module.css";
 
 export const metadata: Metadata = {
-  title: "Thank you | BeMoreBS",
+  title: "Thank you | Tongue in Teak",
   robots: { index: false, follow: false },
 };
 
@@ -18,10 +19,12 @@ const STEPS: [string, string][] = [
 
 export default function Thanks() {
   return (
-    <main className={`${s.page} ${grotesk.variable} ${archivo.variable}`}>
+    <main className={`${s.page} ${archivo.variable}`}>
+      <TopBar />
       <section className={`${s.hero} ${s.thanks}`}>
+        <Hello say="You legend!" />
         <div className={s.heroText}>
-          <p className={s.kicker}>Ben Stickland · superyacht content creator · @bemorebs</p>
+          <p className={s.kicker}>Ex-deckie, often called the breath of fresh air to the superyacht industry</p>
           <h1>Thank you so much!</h1>
           <p>
             I really appreciate you taking the time to fill that in. Your answers have come straight to my inbox and

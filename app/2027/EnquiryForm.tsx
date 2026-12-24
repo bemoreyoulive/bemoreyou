@@ -175,7 +175,7 @@ export default function EnquiryForm() {
 
       <div className={s.send}>
         <button type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send to Ben"}
+          {status === "sending" ? "Sending..." : "Send to Ben →"}
         </button>
         {status === "error" ? (
           <p className={s.err} role="alert">

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import EnquiryForm from "./EnquiryForm";
 import InsightsCard from "./InsightsCard";
-import { grotesk, archivo } from "./fonts";
+import { TopBar, Hello } from "./Brand";
+import { archivo } from "./fonts";
 import s from "./enquiry.module.css";
 
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bemoreyoulive.com"),
-  title: "Work with Ben in 2027 | BeMoreBS",
+  title: "Work with Ben in 2027 | Tongue in Teak",
   description:
     "Tell Ben Stickland (@bemorebs) about your yacht brand and your goals for 2027 in about 3 minutes, instead of an intro call.",
   openGraph: {
@@ -19,19 +20,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className={`${s.page} ${grotesk.variable} ${archivo.variable}`}>
+    <main className={`${s.page} ${archivo.variable}`}>
+      <TopBar />
       <header className={s.hero}>
+        <Hello say="How do you spell chamois?" />
         <div className={s.heroText}>
-          <p className={s.kicker}>Ben Stickland · superyacht content creator · @bemorebs</p>
+          <p className={s.kicker}>Ex-deckie, often called the breath of fresh air to the superyacht industry</p>
           <h1>Want to go stratospheric in 2027?</h1>
           <p>
             Tell me a bit about your brand and where you want it to be by the end of next year. It takes about 3
-            minutes and saves you sitting through an intro call, and if I feel I can really help you get there, the
-            next step is for us to jump on a call together.
+            minutes and saves you sitting through an intro call. If your brand and my moustache look like a good match,
+            the next step is for us to jump on a call together.
           </p>
           <p className={s.soft}>
-            I&apos;m handpicking who I work with in 2027, and once a category&apos;s gone, it&apos;s gone, so I read
-            every one of these myself.
+            There are only 4 spots for 2027 and 1 per category, so once a category&apos;s gone, it&apos;s gone. Every one
+            of these gets read by me.
           </p>
           <InsightsCard />
         </div>
@@ -46,6 +49,7 @@ export default function Page() {
 
       <footer className={s.footer}>
         <span>Ben Stickland</span>
+        <a href="https://tongueinteak.com/">tongueinteak.com</a>
         <a href="https://www.instagram.com/bemorebs/">@bemorebs on Instagram</a>
       </footer>
     </main>
