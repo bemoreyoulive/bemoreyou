@@ -57,8 +57,8 @@ export default function EnquiryForm() {
       email: one("email"),
       whatsapp: one("whatsapp"),
       social: one("social"),
+      takeaways: one("takeaways"),
       goal: one("goal"),
-      blocker: one("blocker"),
       audience: fd.getAll("audience").map(String),
       shows: fd.getAll("shows").map(String),
       ownEvents: one("ownEvents"),
@@ -116,17 +116,17 @@ export default function EnquiryForm() {
       </section>
 
       <section className={s.block}>
-        <h2>Your 2027</h2>
+        <h2>From 2026 to 2027</h2>
         <label className={s.field}>
-          <span>What would make 2027 a great year for your brand? *</span>
-          <small>A number is perfect, like 5,000 app sign-ups, 20 charter bookings or 50 new stockists.</small>
-          <textarea id="goal" name="goal" required rows={3} maxLength={3000} />
+          <span>Your key takeaways from 2026?</span>
+          <small>What worked, what didn&apos;t, and what you&apos;d do differently.</small>
+          <textarea id="takeaways" name="takeaways" rows={3} maxLength={3000} />
         </label>
 
         <label className={s.field}>
-          <span>What&apos;s getting in the way of that right now?</span>
-          <small>The thing you&apos;d fix tomorrow if you could.</small>
-          <textarea id="blocker" name="blocker" rows={3} maxLength={3000} />
+          <span>Your goal for 2027? *</span>
+          <small>A number is perfect, like 5,000 app sign-ups, 20 charter bookings or 50 new stockists.</small>
+          <textarea id="goal" name="goal" required rows={3} maxLength={3000} />
         </label>
 
         <div className={s.field} role="group" aria-labelledby="q-audience">
